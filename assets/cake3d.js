@@ -337,7 +337,7 @@ export function mount(host, cb = {}) {
     if (!cake) return;
     if (cake.plaque) { cake.plaque.parent && cake.plaque.parent.remove(cake.plaque); disposeObj(cake.plaque); cake.deco = cake.deco.filter(d => d !== cake.plaque); cake.plaque = null; }
     const msg = cake.P.msg; if (!msg) return;
-    const PPU = 1000, h = .3, font = s => `italic 500 ${s}px Fraunces, Georgia, serif`;
+    const PPU = 1000, h = .3, font = s => `400 ${s}px 'Libre Caslon Display', Georgia, serif`;
     const mc = canvas2d(8, 8)[1]; mc.font = font(140); const tw0 = mc.measureText(msg).width / PPU;
     const w = Math.min(1.25, Math.max(.5, tw0 + .2)), fs = 140 * Math.min(1, (w - .14) / tw0);
     const pw = w - .06, ph = h - .06, [c, g] = canvas2d(Math.round(pw * PPU), Math.round(ph * PPU));
@@ -485,7 +485,7 @@ export function mount(host, cb = {}) {
   ro.observe(host);
   new IntersectionObserver(es => { S.visible = es[0].isIntersecting; if (S.visible && S.introPending && cake) intro(); kick(); }, { threshold: .2 }).observe(host);
   document.addEventListener('visibilitychange', kick);
-  document.fonts && document.fonts.load('italic 500 100px Fraunces').then(() => { if (cake && cake.P.msg) buildPlaque(); }).catch(() => {});
+  document.fonts && document.fonts.load("400 100px 'Libre Caslon Display'").then(() => { if (cake && cake.P.msg) buildPlaque(); }).catch(() => {});
   placeCamera();
 
   return { update, toggleSlice: () => setSliced(!S.sliced), toggleCandles, setTop };
