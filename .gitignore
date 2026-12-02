@@ -1,0 +1,12 @@
+# só o site vai para o GitHub
+/*
+!/index.html
+!/credits.html
+!/favicon.svg
+!/share.jpg
+!/README.md
+!/.gitignore
+!/.nojekyll
+!/assets/
+/assets/*
+!/assets/img/
