@@ -15,6 +15,8 @@
 <meta name="theme-color" content="#fbf4ee">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"D’Olga Doce Fatia","sameAs":["https://www.instagram.com/diolgadoce_fatia"],"servesCuisine":"Confeitaria"}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=DM+Sans:opsz,wght@9..40,400..600&display=swap" rel="stylesheet">
@@ -176,9 +178,21 @@ section{position:relative}
 .bld-grid>*,.occ>*,.hero .wrap>*,.faq-grid>*,.insta .wrap>*{min-width:0}
 .turn{position:relative;aspect-ratio:1;border-radius:36px;background:radial-gradient(circle at 50% 40%,#5d3c35,#2c1a17 70%);display:grid;place-items:center;overflow:hidden}
 .turn svg{width:94%;height:auto;position:relative}
-.turn .view{position:absolute;right:18px;top:18px;height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:var(--cream);font-size:14px;font-weight:500;backdrop-filter:blur(6px);z-index:2}
-.turn .view:hover{background:rgba(255,255,255,.18)}
-.turn .serve{position:absolute;left:22px;top:24px;font:italic 400 18px var(--serif);color:var(--blush-2)}
+.turn .tools{position:absolute;left:50%;bottom:16px;translate:-50% 0;display:flex;gap:8px;z-index:3;white-space:nowrap}
+.tool{height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(30,16,13,.45);color:var(--cream);font-size:14px;font-weight:500;backdrop-filter:blur(8px);transition:background .25s,color .25s,transform .25s var(--ease)}
+.tool:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.tool:active{transform:scale(.96)}
+.tool[aria-pressed="true"]{background:var(--cream);color:var(--cocoa);border-color:var(--cream)}
+.only3d{display:none!important}
+.turn.is3d .only3d{display:inline-flex!important}
+.turn.is3d #cake{display:none}
+.stage3d{position:absolute;inset:0;z-index:1}
+.stage3d canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.stage3d canvas:active{cursor:grabbing}
+.turn .hint{position:absolute;left:50%;bottom:68px;translate:-50% 0;margin:0;z-index:3;padding:8px 14px;border-radius:999px;background:rgba(30,16,13,.5);backdrop-filter:blur(8px);color:#f1e2dc;font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .6s,translate .6s var(--ease);animation:hintpulse 2.4s ease-in-out 1.5s 3}
+.turn .hint.gone{opacity:0;translate:-50% 8px}
+@keyframes hintpulse{50%{translate:-50% -4px}}
+.turn .serve{position:absolute;left:22px;top:24px;z-index:3;font:italic 400 18px var(--serif);color:var(--blush-2)}
 .asm .L{animation:drop .55s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(var(--i)*.1s)}
 @keyframes drop{0%{opacity:0;transform:translateY(-60px)}60%{opacity:1;transform:translateY(4px)}100%{transform:none}}
 .steps-tabs{display:flex;gap:6px;background:rgba(255,255,255,.07);padding:6px;border-radius:999px;margin-bottom:26px}
@@ -342,6 +356,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underlin
   .badge{width:100px;height:100px}.badge i{font-size:24px}.badge text{font-size:10px}
   .bld,.insta{border-radius:32px;margin:0 8px}
   .steps-tabs{overflow-x:auto}.st{flex:none;padding:0 14px}
+  .tool{height:36px;padding:0 12px;font-size:12.5px}.turn .tools{gap:6px;bottom:12px}.turn .hint{bottom:58px;font-size:12px}
   .swb{height:48px}
   .bld-buy .price{font-size:38px}
   .proc{grid-template-columns:1fr}
@@ -445,10 +460,16 @@ footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underlin
       <h2 class="h2">Do seu jeito, <em style="color:var(--blush-2)">camada por camada.</em></h2>
       <p class="lead" style="margin-top:16px">Escolha cada parte e veja o bolo ganhar forma na hora. Ficou do jeito que você sonhou? É só pôr na sacola.</p>
       <div class="bld-grid">
-        <div class="turn">
+        <div class="turn" id="turn">
           <span class="serve" id="serve"></span>
-          <button class="view" id="view" type="button">Ver de cima</button>
+          <div class="stage3d" id="stage3d"></div>
           <svg id="cake" viewBox="0 0 300 260" role="img" aria-label="Prévia do bolo montado"></svg>
+          <p class="hint only3d" id="hint">Arraste para girar · toque no bolo para cortar</p>
+          <div class="tools">
+            <button class="tool only3d" id="cut" type="button" aria-pressed="false">Cortar fatia</button>
+            <button class="tool only3d" id="candles" type="button" aria-pressed="false">Acender velas</button>
+            <button class="tool" id="view" type="button" aria-pressed="false">Vista de cima</button>
+          </div>
         </div>
         <div>
           <div class="steps-tabs" role="tablist" aria-label="Etapas" id="stabs"></div>
@@ -786,7 +807,7 @@ function panel() {
   $$(".st").forEach((b, i) => b.setAttribute("aria-selected", i === bs.step));
   $("#bprog").style.width = (bs.seen / 4 * 100) + "%";
 }
-function cake(anim) {
+function drawSvg(anim) {
   const [cn, cv, , ty] = B.cob[bs.cob], m = B.massa[bs.massa][1], r = B.rec[bs.rec][1], nk = ty === "nk", tp = bs.view === "top",
     rx = [50, 63, 75][bs.size], ry = rx * .24, lh = [20, 23, 26][bs.size], rh = 8, H = 3 * lh + 2 * rh, cx = 150, yb = 196, yt = yb - H, R = rx * 1.5,
     SP = ["#f7c6d4", "#fff", "#f2e07a", "#9fd8c0"],
@@ -829,29 +850,50 @@ function cake(anim) {
     s += G(8, `<rect x="${150 - tl / 2 - 10}" y="${py - 14}" width="${tl + 20}" height="28" rx="14" fill="${pl}" stroke="rgba(0,0,0,.15)"/><text x="150" y="${py + 5}" text-anchor="middle" textLength="${tl}" lengthAdjust="spacingAndGlyphs" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="${fz}" fill="${dk(pl) ? "#fff" : "#3b2420"}">${esc(bs.msg)}</text>`);
   }
   const c = $("#cake"); c.removeAttribute("class"); void c.getBoundingClientRect(); if (anim && !RM) c.setAttribute("class", "asm"); c.innerHTML = s;
+}
+// dados do bolo para a versão 3D
+const d3 = () => ({ size: bs.size, massa: ["#f1d39c", "#4f2416", "#a3233a", "#f6e6c8"][bs.massa], rec: ["#3f1d10", "#f2c3cb", "#c4863c", "#ecdc7c"][bs.rec], recKind: ["brigadeiro", "morango", "doce", "limao"][bs.rec], cob: B.cob[bs.cob][3], msg: bs.msg, top: bs.view === "top" });
+function cake(anim, reason = "all") {
+  if (window.C3) window.C3.update(d3(), reason); else if (reason !== "view3d") drawSvg(anim);
   const old = parseFloat($("#bprice").textContent.replace(/[^\d,]/g, "").replace(",", ".")) || 0, now = B.size[bs.size][1] + B.cob[bs.cob][2];
   tween($("#bprice"), old, now);
-  $("#bsum").textContent = `${B.size[bs.size][0]} · ${B.massa[bs.massa][0]} · ${B.rec[bs.rec][0]} · ${cn}`;
+  $("#bsum").textContent = `${B.size[bs.size][0]} · ${B.massa[bs.massa][0]} · ${B.rec[bs.rec][0]} · ${B.cob[bs.cob][0]}`;
   $("#serve").textContent = B.size[bs.size][2];
-  $("#view").textContent = tp ? "Ver de lado" : "Ver de cima";
+  $("#view").textContent = bs.view === "top" ? "Vista de lado" : "Vista de cima";
+  $("#view").setAttribute("aria-pressed", bs.view === "top");
 }
 $("#monte").addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
   if (t.dataset.st) { bs.step = +t.dataset.st; bs.seen = Math.max(bs.seen, bs.step + 1); panel(); }
   else if (t.dataset.b) {
-    const k = t.dataset.b; bs[k] = +t.dataset.v; bs.view = k === "cob" ? "top" : "side"; cake(true);
+    const k = t.dataset.b; bs[k] = +t.dataset.v; if (!window.C3) bs.view = k === "cob" ? "top" : "side"; cake(true, k);
     $$(`[data-b="${k}"]`).forEach(b => b.setAttribute("aria-pressed", +b.dataset.v === bs[k]));
     if (bs.step < 3) setTimeout(() => { bs.step++; bs.seen = Math.max(bs.seen, bs.step + 1); panel(); }, RM ? 0 : 450);
     else { bs.seen = 4; $("#bprog").style.width = "100%"; }
   }
-  else if (t.id === "view") { bs.view = bs.view === "top" ? "side" : "top"; cake(true); }
+  else if (t.id === "view") { bs.view = bs.view === "top" ? "side" : "top"; cake(true, "view"); }
+  else if (t.id === "cut") { window.C3 && window.C3.toggleSlice(); $("#hint").classList.add("gone"); }
+  else if (t.id === "candles") { window.C3 && window.C3.toggleCandles(); $("#hint").classList.add("gone"); }
   else if (t.id === "badd") {
     const o = `${B.size[bs.size][0]} · massa de ${B.massa[bs.massa][0].toLowerCase()} · recheio de ${B.rec[bs.rec][0].toLowerCase()} · cobertura ${B.cob[bs.cob][0].toLowerCase()}${bs.msg ? ` · “${bs.msg}”` : ""}`;
     addLine("bolo|" + o, "Bolo montado por você", o, B.size[bs.size][1] + B.cob[bs.cob][2], "", t); confetti(t);
   }
 });
-$("#bmsg").addEventListener("input", e => { bs.msg = e.target.value; cake(false); });
+$("#bmsg").addEventListener("input", e => { bs.msg = e.target.value; cake(false, "msg"); });
 panel(); cake(false); render();
+// bolo em 3D: se o aparelho aguentar, substitui a ilustração
+if (window.WebGLRenderingContext) import("./assets/cake3d.js").then(m => {
+  if (!m.supported()) return;
+  window.C3 = m.mount($("#stage3d"), {
+    onState: s => {
+      $("#cut").setAttribute("aria-pressed", s.sliced); $("#cut").textContent = s.sliced ? "Fechar fatia" : "Cortar fatia";
+      $("#candles").setAttribute("aria-pressed", s.candles); $("#candles").textContent = s.candles ? "Soprar velas" : "Acender velas";
+      bs.view = s.top ? "top" : "side"; $("#view").textContent = s.top ? "Vista de lado" : "Vista de cima"; $("#view").setAttribute("aria-pressed", s.top);
+    },
+    onFirstTouch: () => $("#hint").classList.add("gone")
+  });
+  bs.view = "side"; $("#turn").classList.add("is3d"); cake(false, "init");
+}).catch(err => console.warn("Bolo 3D indisponível, usando a ilustração.", err));
 
 /* ---------- confete ---------- */
 function confetti(el) {
