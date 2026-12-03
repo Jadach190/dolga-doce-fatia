@@ -32,6 +32,11 @@
 html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:hidden;overflow-x:clip}
 body{margin:0;background:var(--cream);color:var(--cocoa);font:400 18px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 img{display:block;max-width:100%}
+/* um só tratamento de cor para fotos de origens diferentes */
+.card .ph img,.arch img,.float img,.occ-photo img,.proc .pic img,.gal img,.pola img,.sugg .th,.line .th{filter:saturate(.84) contrast(1.04) sepia(.06)}
+::selection{background:var(--rose);color:#fff}
+html{scrollbar-color:#cbbfae var(--cream)}
+input,textarea{caret-color:var(--rose)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0}
 em{font-style:normal}
 a{color:inherit}
@@ -42,6 +47,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .h2{font-size:clamp(34px,4.2vw,54px);margin-top:14px;max-width:26ch}
 .lead{font-size:clamp(17px,1.4vw,20px);color:var(--cocoa-2);max-width:52ch}
 section{position:relative}
+#cardapio,#galeria{background:var(--paper);padding-top:clamp(80px,11vw,150px)!important}
+#cardapio+.bld{margin-top:0}
 .sec{padding:clamp(80px,11vw,150px) 0}
 
 /* botões */
@@ -103,7 +110,7 @@ section{position:relative}
 
 
 /* momentos */
-.occ{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center;margin-top:48px}
+.occ{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:start;margin-top:56px}
 .pills{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px}
 .pill{height:44px;padding:0 18px;border-radius:4px;border:1px solid var(--line);background:var(--paper);font-weight:500;transition:all .3s var(--ease)}
 .pill:hover{border-color:var(--rose);color:var(--rose)}
@@ -139,9 +146,9 @@ section{position:relative}
 .card.enter{animation:cardin .55s var(--ease) both;animation-delay:calc(var(--k)*45ms)}
 @keyframes cardin{from{opacity:0;transform:translateY(24px) scale(.97)}}
 .card .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--blush)}
-.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease);filter:saturate(1.06) contrast(1.03)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
 .card:hover .ph img{transform:scale(1.03)}
-.card .cat{position:absolute;top:14px;left:14px;padding:5px 10px;border-radius:3px;background:rgba(255,250,246,.92);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--rose-d)}
+.card .cat{position:absolute;top:14px;left:14px;padding:5px 10px;border-radius:3px;background:rgba(255,253,249,.94);font-size:13px;font-weight:600;color:var(--cocoa)}
 .ph--type{display:grid;place-items:center;background:var(--blush)!important}
 .ph--type b{font:400 36px/1 var(--serif);color:var(--cocoa)}
 .card .bd{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
@@ -181,7 +188,7 @@ section{position:relative}
 .turn .hint{position:absolute;left:50%;bottom:66px;translate:-50% 0;margin:0;z-index:3;padding:7px 12px;border-radius:4px;background:rgba(20,17,15,.55);backdrop-filter:blur(8px);color:#ece5dc;font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .6s,translate .6s var(--ease);animation:hintpulse 2.4s ease-in-out 1.5s 3}
 .turn .hint.gone{opacity:0;translate:-50% 8px}
 @keyframes hintpulse{50%{translate:-50% -4px}}
-.turn .serve{position:absolute;left:20px;top:20px;z-index:3;font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#cfc4b8}
+.turn .serve{position:absolute;left:20px;top:20px;z-index:3;font:600 14px var(--sans);color:#cfc4b8}
 .asm .L{animation:drop .55s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(var(--i)*.1s)}
 @keyframes drop{0%{opacity:0;transform:translateY(-60px)}60%{opacity:1;transform:translateY(4px)}100%{transform:none}}
 .steps-tabs{display:flex;gap:0;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:28px}
@@ -222,9 +229,9 @@ section{position:relative}
 .proc p{margin:0;color:var(--muted);font-size:15.5px}
 
 /* galeria */
-.gal{columns:3 280px;column-gap:20px;margin-top:56px}
-.gal button{display:block;width:100%;margin:0 0 20px;padding:0;border:0;border-radius:var(--r);overflow:hidden;background:var(--blush);break-inside:avoid;position:relative}
-.gal img{width:100%;height:auto;transition:transform 1s var(--ease),filter .5s}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
+.gal button{display:block;width:100%;padding:0;border:0;border-radius:var(--r);overflow:hidden;background:var(--blush);position:relative}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1s var(--ease),filter .5s}
 .gal button:hover img{transform:scale(1.03)}
 .gal button::after{content:"Ampliar";position:absolute;left:50%;top:50%;translate:-50% -50%;padding:8px 14px;border-radius:4px;background:rgba(255,253,249,.94);font-size:14px;font-weight:600;opacity:0;scale:.9;transition:opacity .35s,scale .35s var(--ease)}
 .gal button:hover::after{opacity:1;scale:1}
@@ -268,7 +275,7 @@ section{position:relative}
 footer{background:var(--cocoa);color:#d9d0c6;padding:64px 0 34px}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
 footer .brand b{color:var(--cream)}
-footer h4{font:600 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#b3a89d;margin:0 0 16px}
+footer h4{font:600 15px var(--sans);color:#b3a89d;margin:0 0 16px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}
 .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;color:#a39890}
@@ -314,7 +321,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underlin
 .toast.on{translate:-50% 0}
 
 /* revelar na rolagem */
-.rv-up{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.rv-up{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
 .rv-up.in{opacity:1;transform:none}
 .rv-img{clip-path:inset(6% 6% 6% 6% round 6px);transition:clip-path 1.3s var(--ease)}
 .rv-img.in{clip-path:inset(0 0 0 0 round 6px)}
@@ -326,6 +333,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underlin
   .hero::before{display:none}
   .stage{width:min(100%,460px)}
   .proc{grid-template-columns:repeat(2,1fr);row-gap:48px}
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
   .proc::before,.proc::after{display:none}
   .foot{grid-template-columns:1fr 1fr}
   .polas{max-width:560px}
@@ -378,11 +386,10 @@ footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underlin
   <section class="hero" id="inicio">
     <div class="wrap">
       <div>
-        <span class="kicker">Confeitaria sob encomenda</span>
         <h1><span class="ln"><span style="--i:0">Bolos de festa</span></span><span class="ln"><span style="--i:1">e doces finos</span></span><span class="ln"><span style="--i:2">sob encomenda</span></span></h1>
         <p class="lead">Sou a Olga e faço bolos decorados, tortas, docinhos e salgados para aniversários, casamentos e encontros de família. Você monta o pedido aqui e me envia pelo WhatsApp.</p>
         <div class="cta">
-          <a class="btn" href="#monte">Montar meu bolo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" href="#monte">Montar meu bolo</a>
           <a class="btn btn--ghost" href="#cardapio">Ver cardápio</a>
         </div>
         <div class="facts">
@@ -403,7 +410,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underlin
   <!-- MOMENTOS -->
   <section class="sec" id="momentos">
     <div class="wrap">
-      <span class="kicker rv-up">Ocasiões</span>
       <h2 class="h2 rv-up" style="--d:.08s">O que pedir para cada tipo de festa</h2>
       <div class="occ">
         <div class="occ-text">
@@ -420,7 +426,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underlin
     <div class="wrap">
       <div class="menu-head">
         <div>
-          <span class="kicker rv-up">Cardápio</span>
           <h2 class="h2 rv-up" style="--d:.08s">Bolos, tortas, doces e salgados</h2>
         </div>
         <div class="chips rv-up" id="chips" role="group" aria-label="Filtrar cardápio"></div>
@@ -432,7 +437,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underlin
   <!-- MONTADOR -->
   <section class="sec bld" id="monte">
     <div class="wrap">
-      <span class="kicker">Monte seu bolo</span>
       <h2 class="h2">Escolha tamanho, massa, recheio e cobertura</h2>
       <p class="lead" style="margin-top:16px">O bolo ao lado muda a cada escolha. Gire para ver todos os lados e corte uma fatia para conferir o recheio. O preço final aparece embaixo.</p>
       <div class="bld-grid">
@@ -440,7 +444,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underlin
           <span class="serve" id="serve"></span>
           <div class="stage3d" id="stage3d"></div>
           <svg id="cake" viewBox="0 0 300 260" role="img" aria-label="Prévia do bolo montado"></svg>
-          <p class="hint only3d" id="hint">Arraste para girar · toque no bolo para cortar</p>
+          <p class="hint only3d" id="hint">Arraste para girar ou toque no bolo para cortar</p>
           <div class="tools">
             <button class="tool only3d" id="cut" type="button" aria-pressed="false">Cortar fatia</button>
             <button class="tool only3d" id="candles" type="button" aria-pressed="false">Acender velas</button>
@@ -454,7 +458,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underlin
           <div class="prog" aria-hidden="true"><i id="bprog"></i></div>
           <div class="bld-buy">
             <div><span class="price" id="bprice">R$ 180,00</span><small id="bsum"></small></div>
-            <button class="btn btn--light" id="badd" type="button">Adicionar à sacola <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button class="btn btn--light" id="badd" type="button">Adicionar à sacola</button>
           </div>
         </div>
       </div>
@@ -464,7 +468,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underlin
   <!-- COMO FUNCIONA -->
   <section class="sec" id="processo">
     <div class="wrap">
-      <span class="kicker rv-up">Como funciona</span>
       <h2 class="h2 rv-up" style="--d:.08s">Do pedido à entrega, em quatro passos</h2>
       <ol class="proc" id="proc">
         <li class="rv-up"><span class="dot">1</span><div class="pic"><img src="assets/img/photo-f91962934-960.jpg" alt="Cupcakes com cobertura rosa" loading="lazy"></div><h3>Escolha</h3><p>Monte o bolo aqui no site ou adicione itens do cardápio à sacola.</p></li>
@@ -478,7 +481,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underlin
   <!-- GALERIA -->
   <section class="sec" id="galeria" style="padding-top:0">
     <div class="wrap">
-      <span class="kicker rv-up">Galeria</span>
       <h2 class="h2 rv-up" style="--d:.08s">Referências de decoração</h2>
       <div class="gal" id="gal"></div>
     </div>
@@ -488,10 +490,9 @@ footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underlin
   <section class="insta">
     <div class="wrap">
       <div class="rv-up">
-        <span class="kicker">@diolgadoce_fatia</span>
         <h2>Novidades e agenda no Instagram</h2>
         <p>Lá eu publico os bolos da semana, os sabores novos e as datas que ainda estão livres.</p>
-        <a class="btn" href="https://www.instagram.com/diolgadoce_fatia" target="_blank" rel="noopener">Abrir o Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="https://www.instagram.com/diolgadoce_fatia" target="_blank" rel="noopener">Abrir o Instagram</a>
       </div>
       <div class="polas rv-up" style="--d:.15s" aria-hidden="true">
         <div class="pola"><img src="assets/img/photo-f20260765-500.jpg" alt="" loading="lazy"></div>
@@ -505,7 +506,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underlin
   <section class="sec" id="duvidas">
     <div class="wrap faq-grid">
       <div>
-        <span class="kicker rv-up">Dúvidas</span>
         <h2 class="h2 rv-up" style="--d:.08s">Perguntas frequentes</h2>
         <p class="lead rv-up" style="--d:.16s;margin-top:18px">Se a sua dúvida não estiver aqui, mande uma mensagem no WhatsApp.</p>
       </div>
@@ -515,10 +515,9 @@ footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underlin
 
   <section class="sec final" style="padding-top:0">
     <div class="wrap">
-      <span class="kicker rv-up">Encomendas</span>
       <h2 class="rv-up" style="--d:.08s">Reserve a data do seu bolo</h2>
       <div class="cta rv-up" style="justify-content:center;--d:.16s">
-        <a class="btn" href="#monte">Montar meu bolo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="#monte">Montar meu bolo</a>
         <a class="btn btn--ghost" id="waFinal" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
       </div>
     </div>
@@ -536,7 +535,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underlin
       <div><h4>Atendimento</h4><ul><li id="fh"></li><li>Domingo fechado</li><li>Antecedência mínima de <span id="fa"></span> dias</li></ul></div>
       <div><h4>Contato</h4><ul><li><a id="waFoot" href="#" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/diolgadoce_fatia" target="_blank" rel="noopener">Instagram</a></li></ul></div>
     </div>
-    <div class="legal"><span>© 2026 D’Olga Doce Fatia</span><a href="credits.html">Fotos ilustrativas via Wikimedia Commons · créditos</a></div>
+    <div class="legal"><span>© 2026 D’Olga Doce Fatia</span><a href="credits.html">Fotos ilustrativas da Wikimedia Commons (créditos)</a></div>
   </div>
 </footer>
 
@@ -544,11 +543,11 @@ footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underlin
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Sacola">
-  <div class="dh"><h2>Sua sacola</h2><button class="xbtn" id="closeBag" aria-label="Fechar sacola">×</button></div>
+  <div class="dh"><h2>Sua sacola</h2><button class="xbtn" id="closeBag" aria-label="Fechar sacola" style="display:grid;place-items:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="db" id="db"></div>
   <div class="df"><div class="tot"><span>Total</span><b id="total">R$ 0,00</b></div><p class="err" id="err" role="alert"></p><button class="btn" id="send" disabled>Revisar pedido</button></div>
 </aside>
-<div class="lb" id="lb" role="dialog" aria-label="Foto ampliada" aria-hidden="true"><img id="lbImg" alt=""><button class="x" id="lbX" aria-label="Fechar">×</button><button class="pv" id="lbP" aria-label="Foto anterior">‹</button><button class="nx" id="lbN" aria-label="Próxima foto">›</button></div>
+<div class="lb" id="lb" role="dialog" aria-label="Foto ampliada" aria-hidden="true"><img id="lbImg" alt=""><button class="x" id="lbX" aria-label="Fechar" style="display:grid;place-items:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="pv" id="lbP" aria-label="Foto anterior" style="display:grid;place-items:center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nx" id="lbN" aria-label="Próxima foto" style="display:grid;place-items:center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div class="toast" id="toast" role="status"></div>
 <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 
@@ -577,7 +576,7 @@ const ITEMS = [
   { id: "d3", c: "doces", n: "Trufas Recheadas", d: "Maracujá, morango e pistache.", img: IMG("f184751589"), o: Q.map(([l, m]) => [l, m * 55]) },
   { id: "s1", c: "salgados", n: "Coxinha de Frango", d: "Frango desfiado com catupiry.", img: IMG("f146897855"), o: Q.map(([l, m]) => [l, m * 30]) },
   { id: "s2", c: "salgados", n: "Empadinha", d: "Massa amanteigada, recheio de frango ou queijo.", img: IMG("f14841548"), o: Q.map(([l, m]) => [l, m * 32]) },
-  { id: "s3", c: "salgados", n: "Mini Quibe", d: "Carne moída temperada com hortelã.", img: "", o: Q.map(([l, m]) => [l, m * 30]) }
+  { id: "s3", c: "salgados", n: "Mini Quibe", d: "Carne moída temperada com hortelã.", img: IMG("f12634405"), o: Q.map(([l, m]) => [l, m * 30]) }
 ];
 const OCC = [
   { k: "Aniversário", img: IMG("f37312532"), tag: "", t: "Aniversário", p: "O mais pedido é um bolo decorado e uma bandeja de brigadeiros. Para 20 convidados, o bolo de 20 cm costuma bastar.", s: ["b1", "d1", "s1"] },
@@ -631,7 +630,7 @@ function drawOcc() {
   const o = OCC[occ];
   $("#occTag").textContent = o.tag;
   $$("#occPhoto img").forEach((im, i) => im.classList.toggle("on", i === occ));
-  $("#occBody").innerHTML = `<h3>${o.t}</h3><p>${o.p}</p><ul class="sugg">${o.s.map(id => { const it = ITEMS.find(x => x.id === id); return `<li><div class="si"><span class="th" style="background-image:url('${it.img}')"></span><div><b>${it.n}</b><small>${CATS[it.c]} · a partir de ${brl(it.o[0][1])}</small></div></div><button class="mini" data-quick="${id}">+ Sacola</button></li>`; }).join("")}</ul>`;
+  $("#occBody").innerHTML = `<h3>${o.t}</h3><p>${o.p}</p><ul class="sugg">${o.s.map(id => { const it = ITEMS.find(x => x.id === id); return `<li><div class="si"><span class="th" style="background-image:url('${it.img}')"></span><div><b>${it.n}</b><small>${CATS[it.c]}, a partir de ${brl(it.o[0][1])}</small></div></div><button class="mini" data-quick="${id}">+ Sacola</button></li>`; }).join("")}</ul>`;
 }
 $("#pills").addEventListener("click", e => {
   const b = e.target.closest("[data-occ]"); if (!b || +b.dataset.occ === occ) return;
@@ -704,7 +703,7 @@ function render() {
   if (review) {
     db.innerHTML = `<div class="rv"><p class="pedno">Pedido ${ped}</p>${cart.map(l => `<div class="line" style="grid-template-columns:1fr auto"><div><b>${l.q}× ${esc(l.n)}</b><br><small>${esc(l.o)}</small></div><b>${brl(l.p * l.q)}</b></div>`).join("")}
       <dl><dt>Nome</dt><dd>${esc(info.nome)}</dd><dt>Data</dt><dd>${info.data.split("-").reverse().join("/")}</dd><dt>Recebimento</dt><dd>${info.tipo === "Entrega" ? `Entrega (${esc(CONFIG.zonas[+info.zona][0])}), ${esc(info.end)}` : "Retirada"}</dd>${fee() ? `<dt>Taxa</dt><dd>${brl(fee())}</dd>` : ""}<dt>Pagamento</dt><dd>${esc(CONFIG.pagamento)}</dd>${info.obs.trim() ? `<dt>Observações</dt><dd>${esc(info.obs)}</dd>` : ""}</dl>
-      <button class="btn btn--ghost" id="backEdit" style="height:46px">← Voltar e editar</button></div>`;
+      <button class="btn btn--ghost" id="backEdit" style="height:46px">Voltar e editar</button></div>`;
     send.disabled = false; send.textContent = "Enviar pelo WhatsApp"; return;
   }
   if (!cart.length) { db.innerHTML = `<div class="empty"><b>Sua sacola está vazia</b>Escolha um item do cardápio ou monte seu bolo.</div>`; send.disabled = true; send.textContent = "Revisar pedido"; return; }
@@ -714,7 +713,7 @@ function render() {
       <label>Seu nome<input id="nome" autocomplete="name" value="${esc(info.nome)}"></label>
       <div class="two"><label>Como receber<select id="tipo"><option${info.tipo === "Retirada" ? " selected" : ""}>Retirada</option><option${info.tipo === "Entrega" ? " selected" : ""}>Entrega</option></select></label>
       <label>Data<input id="data" type="date" min="${minDate()}" value="${esc(info.data)}"></label></div>
-      <label id="zw"${info.tipo === "Entrega" ? "" : " hidden"}>Região<select id="zona">${CONFIG.zonas.map((z, i) => `<option value="${i}"${+info.zona === i ? " selected" : ""}>${z[0]} · ${brl(z[1])}</option>`).join("")}</select></label>
+      <label id="zw"${info.tipo === "Entrega" ? "" : " hidden"}>Região<select id="zona">${CONFIG.zonas.map((z, i) => `<option value="${i}"${+info.zona === i ? " selected" : ""}>${z[0]}, ${brl(z[1])}</option>`).join("")}</select></label>
       <label id="endw"${info.tipo === "Entrega" ? "" : " hidden"}>Endereço de entrega<input id="end" autocomplete="street-address" value="${esc(info.end)}"></label>
       <label>Observações<textarea id="obs" rows="3" placeholder="Tema do bolo, sabores, alergias…">${esc(info.obs)}</textarea></label></form>`;
   send.disabled = false; send.textContent = "Revisar pedido";
@@ -832,7 +831,7 @@ function cake(anim, reason = "all") {
   if (window.C3) window.C3.update(d3(), reason); else if (reason !== "view3d") drawSvg(anim);
   const old = parseFloat($("#bprice").textContent.replace(/[^\d,]/g, "").replace(",", ".")) || 0, now = B.size[bs.size][1] + B.cob[bs.cob][2];
   tween($("#bprice"), old, now);
-  $("#bsum").textContent = `${B.size[bs.size][0]} · ${B.massa[bs.massa][0]} · ${B.rec[bs.rec][0]} · ${B.cob[bs.cob][0]}`;
+  $("#bsum").textContent = `${B.size[bs.size][0]}, ${B.massa[bs.massa][0].toLowerCase()}, ${B.rec[bs.rec][0].toLowerCase()}, ${B.cob[bs.cob][0].toLowerCase()}`;
   $("#serve").textContent = B.size[bs.size][2];
   $("#view").textContent = bs.view === "top" ? "Vista de lado" : "Vista de cima";
   $("#view").setAttribute("aria-pressed", bs.view === "top");
@@ -850,7 +849,7 @@ $("#monte").addEventListener("click", e => {
   else if (t.id === "cut") { window.C3 && window.C3.toggleSlice(); $("#hint").classList.add("gone"); }
   else if (t.id === "candles") { window.C3 && window.C3.toggleCandles(); $("#hint").classList.add("gone"); }
   else if (t.id === "badd") {
-    const o = `${B.size[bs.size][0]} · massa de ${B.massa[bs.massa][0].toLowerCase()} · recheio de ${B.rec[bs.rec][0].toLowerCase()} · cobertura ${B.cob[bs.cob][0].toLowerCase()}${bs.msg ? ` · “${bs.msg}”` : ""}`;
+    const o = `${B.size[bs.size][0]}, massa de ${B.massa[bs.massa][0].toLowerCase()}, recheio de ${B.rec[bs.rec][0].toLowerCase()}, cobertura ${B.cob[bs.cob][0].toLowerCase()}${bs.msg ? `, “${bs.msg}”` : ""}`;
     addLine("bolo|" + o, "Bolo montado por você", o, B.size[bs.size][1] + B.cob[bs.cob][2], "", t);
   }
 });
