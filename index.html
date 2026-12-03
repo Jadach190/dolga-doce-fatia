@@ -76,10 +76,10 @@ section{position:relative}
 .menu a{position:relative;text-decoration:none;font-weight:500;font-size:16px}
 .menu a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1.5px;background:var(--rose);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
 .menu a:hover::after,.menu a.on::after{transform:scaleX(1);transform-origin:left}
-.bagbtn{position:relative;display:flex;align-items:center;gap:10px;height:46px;padding:0 16px 0 14px;border:0;border-radius:4px;background:var(--cocoa);color:var(--cream);font-weight:500;transition:transform .3s var(--ease)}
-.bagbtn:hover{transform:translateY(-2px)}
+.bagbtn{position:relative;display:flex;align-items:center;gap:10px;height:46px;padding:0 16px 0 14px;border:0;border-radius:4px;background:var(--rose);color:var(--cream);font-weight:500;transition:transform .3s var(--ease),background .3s var(--ease)}
+.bagbtn:hover{transform:translateY(-2px);background:var(--rose-d)}
 .bagbtn svg{width:20px;height:20px}
-.bagbtn .n{min-width:24px;height:24px;padding:0 7px;border-radius:3px;background:var(--rose);display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.bagbtn .n{min-width:24px;height:24px;padding:0 7px;border-radius:3px;background:var(--cream);color:var(--rose);font-weight:600;display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
 .bagbtn.pop{animation:pop .5s var(--ease)}
 @keyframes pop{30%{transform:scale(1.15) rotate(-4deg)}60%{transform:scale(.95)}100%{transform:none}}
 
@@ -473,7 +473,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underlin
         <li class="rv-up"><span class="dot">1</span><div class="pic"><img src="assets/img/photo-f91962934-960.jpg" alt="Cupcakes com cobertura rosa" loading="lazy"></div><h3>Escolha</h3><p>Monte o bolo aqui no site ou adicione itens do cardápio à sacola.</p></li>
         <li class="rv-up" style="--d:.1s"><span class="dot">2</span><div class="pic"><img src="assets/img/photo-f149326450-960.jpg" alt="Bicos de confeitar de metal" loading="lazy"></div><h3>Envie pelo WhatsApp</h3><p>A sacola gera uma mensagem com os itens, a data e o total.</p></li>
         <li class="rv-up" style="--d:.2s"><span class="dot">3</span><div class="pic"><img src="assets/img/photo-f13358647-960.jpg" alt="Mão decorando bolo com saco de confeitar" loading="lazy"></div><h3>Confirmação</h3><p>Confirmo a data e os detalhes. O pedido fica reservado com 50% de sinal via Pix.</p></li>
-        <li class="rv-up" style="--d:.3s"><span class="dot">4</span><div class="pic"><img src="assets/img/photo-f37312532-960.jpg" alt="Bolo de aniversário com velas acesas" loading="lazy"></div><h3>Retirada ou entrega</h3><p>No dia combinado, você retira ou recebe em casa, com taxa por região.</p></li>
+        <li class="rv-up" style="--d:.3s"><span class="dot">4</span><div class="pic"><img src="assets/img/photo-olga-bolo-960.jpg" alt="Fatia de bolo de chocolate recheado da Olga" loading="lazy"></div><h3>Retirada ou entrega</h3><p>No dia combinado, você retira ou recebe em casa, com taxa por região.</p></li>
       </ol>
     </div>
   </section>
@@ -579,12 +579,12 @@ const ITEMS = [
   { id: "s3", c: "salgados", n: "Mini Quibe", d: "Carne moída temperada com hortelã.", img: IMG("f12634405"), o: Q.map(([l, m]) => [l, m * 30]) }
 ];
 const OCC = [
-  { k: "Aniversário", img: IMG("f37312532"), tag: "", t: "Aniversário", p: "O mais pedido é um bolo decorado e uma bandeja de brigadeiros. Para 20 convidados, o bolo de 20 cm costuma bastar.", s: ["b1", "d1", "s1"] },
+  { k: "Aniversário", img: IMG("olga-bolo"), tag: "", t: "Aniversário", p: "O mais pedido é um bolo decorado e uma bandeja de brigadeiros. Para 20 convidados, o bolo de 20 cm costuma bastar.", s: ["b1", "d1", "s1"] },
   { k: "Casamento", img: IMG("f13358647"), tag: "", t: "Casamento", p: "Bolo de festa, mesa de doces finos e trufas para lembrancinha. Antes de fechar, marcamos uma conversa para definir sabores, decoração e quantidades.", s: ["b3", "d3", "d2"] },
   { k: "Festa infantil", img: IMG("f32568561"), tag: "", t: "Festa infantil", p: "Bolo no tema escolhido pela criança, docinhos e salgados. Mande uma imagem de referência do tema junto com o pedido.", s: ["b1", "d2", "s2"] },
   { k: "Café da tarde", img: IMG("f104101424"), tag: "", t: "Café da tarde", p: "Tortas inteiras ou por fatia, para ter em casa ou levar numa visita. Também com 2 dias de antecedência.", s: ["t1", "t3", "b3"] }
 ];
-const GAL = [["f91962934", "Cupcakes rosa"], ["f1682526", "Brigadeiros"], ["f26755720", "Torta de limão com merengue"], ["f20260765", "Macarons coloridos"], ["f184751589", "Docinhos de festa"], ["f37312532", "Bolo com velas"], ["f13358647", "Decorando um bolo"], ["f25313576", "Fatia de bolo de morango"], ["f32568561", "Cupcakes temáticos"]];
+const GAL = [["f91962934", "Cupcakes rosa"], ["f1682526", "Brigadeiros"], ["f26755720", "Torta de limão com merengue"], ["f20260765", "Macarons coloridos"], ["f184751589", "Docinhos de festa"], ["olga-bolo", "Bolo de chocolate recheado"], ["f13358647", "Decorando um bolo"], ["f25313576", "Fatia de bolo de morango"], ["f32568561", "Cupcakes temáticos"]];
 const FAQ = [
   ["Com quanto tempo devo encomendar?", () => `Pelo menos ${CONFIG.antecedencia} dias antes. Bolos com tema ou decoração especial podem precisar de mais tempo; nesse caso, combine a data pelo WhatsApp.`],
   ["Fazem entrega?", () => `Sim. Você pode retirar o pedido ou receber em casa. Taxas: ${CONFIG.zonas.map(z => `${z[0].toLowerCase()} ${brl(z[1])}`).join(", ")}.`],
